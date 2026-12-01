@@ -167,13 +167,6 @@ const currentDay =
       ? 24
       : Math.min(today.getDate(), 24);
 
-const currentDay =
-  today.getFullYear() < year || (today.getFullYear() === year && today.getMonth() < month)
-    ? 0
-    : today.getFullYear() > year || (today.getFullYear() === year && today.getMonth() > month)
-      ? 24
-      : Math.min(today.getDate(), 24);
-
 const calendar = document.getElementById("calendar");
 
 memories.forEach((message, index) => {
