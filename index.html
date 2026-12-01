@@ -155,7 +155,18 @@ const memories = [
 "Que no ens faltin mai les ganes de continuar tenint cites, arreglar-nos per veure'ns i seguir enamorant-nos també de les petites coses."
 ];
 
-const currentDay = 24;
+// Calcula quants dies es poden obrir segons la data actual
+const today = new Date();
+const year = 2026;
+const month = 11; // Desembre (els mesos comencen per 0)
+
+const currentDay =
+  today.getFullYear() < year || (today.getFullYear() === year && today.getMonth() < month)
+    ? 0
+    : today.getFullYear() > year || (today.getFullYear() === year && today.getMonth() > month)
+      ? 24
+      : Math.min(today.getDate(), 24);
+
 const calendar = document.getElementById("calendar");
 
 memories.forEach((message, index) => {
@@ -190,3 +201,4 @@ function closeOutside(event) {
 </script>
 </body>
 </html>
+
