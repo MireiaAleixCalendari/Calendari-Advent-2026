@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -88,14 +87,12 @@ footer { color: #d7b98b; font-size: 13px; margin: 25px 0; }
   cursor: pointer;
 }
 .photo {
-  height: 230px;
-  border: 1px dashed #aa9477;
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  min-height: 180px;
+  object-fit: contain;
   border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #88745c;
-  font: 13px Arial, sans-serif;
   margin: 15px 0;
   background: #e9dece;
 }
@@ -125,7 +122,7 @@ footer { color: #d7b98b; font-size: 13px; margin: 25px 0; }
     <button class="close" onclick="closeModal()" aria-label="Tancar">×</button>
     <div class="eyebrow" style="color:#9b7950">El nostre record</div>
     <h2 id="dayTitle"></h2>
-    <div class="photo">Aquí hi anirà la vostra fotografia</div>
+    <img class="photo" id="dayPhoto" src="" alt="Fotografia del nostre record">
     <p class="message" id="dayMessage"></p>
   </div>
 </div>
@@ -160,7 +157,7 @@ const memories = [
 
 const today = new Date();
 const year = 2026;
-const month = 11; // Desembre (0 = gener)
+const month = 11;
 const currentDay =
   today.getFullYear() < year || (today.getFullYear() === year && today.getMonth() < month)
     ? 0
@@ -188,6 +185,8 @@ memories.forEach((message, index) => {
 
 function openMemory(number, message) {
   document.getElementById("dayTitle").textContent = "Dia " + number;
+  document.getElementById("dayPhoto").src = number + ".jpeg";
+  document.getElementById("dayPhoto").alt = "Fotografia del record del dia " + number;
   document.getElementById("dayMessage").textContent = message;
   document.getElementById("modal").classList.add("show");
 }
