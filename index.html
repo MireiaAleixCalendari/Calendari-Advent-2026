@@ -185,7 +185,7 @@ memories.forEach((message, index) => {
 
 function openMemory(number, message) {
   document.getElementById("dayTitle").textContent = "Dia " + number;
-  document.getElementById("dayPhoto").src = number + ".jpeg";
+  document.getElementById("dayPhoto").src = "/Calendari-Advent-2026/" + number + ".jpeg";
   document.getElementById("dayPhoto").alt = "Fotografia del record del dia " + number;
   document.getElementById("dayMessage").textContent = message;
   document.getElementById("modal").classList.add("show");
