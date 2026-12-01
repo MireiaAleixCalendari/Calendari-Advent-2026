@@ -1,14 +1,202 @@
 
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>24 petits records ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 petits records ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #f8eee2;
+  background: linear-gradient(145deg, #142c27, #203b32 55%, #10251f);
+  text-align: center;
+  padding: 35px 16px;
+}
+header { max-width: 650px; margin: 0 auto 30px; }
+.eyebrow {
+  color: #d7b98b;
+  letter-spacing: 4px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(32px, 8vw, 48px); font-weight: normal; margin: 15px 0 8px; }
+.subtitle { color: #e4d5c4; font-size: 16px; line-height: 1.6; }
+.grid {
+  max-width: 620px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.day {
+  aspect-ratio: 1;
+  border: 1px solid #b99b70;
+  border-radius: 12px;
+  background: #29483c;
+  color: #f8eee2;
+  font: 28px Georgia, serif;
+  cursor: pointer;
+  position: relative;
+  transition: transform .2s, background .2s;
+}
+.day:not(:disabled):hover { transform: translateY(-4px); background: #3a5b49; }
+.day:disabled { opacity: .48; cursor: default; }
+.day small {
+  display: block;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  color: #d7b98b;
+}
+.day.unlocked { background: #385849; }
+footer { color: #d7b98b; font-size: 13px; margin: 25px 0; }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: rgba(0,0,0,.82);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.modal.show { display: flex; }
+.content {
+  background: #f4eadc;
+  color: #263d32;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 25px;
+  position: relative;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  border: 0;
+  background: none;
+  color: #263d32;
+  font-size: 28px;
+  cursor: pointer;
+}
+.photo {
+  height: 230px;
+  border: 1px dashed #aa9477;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #88745c;
+  font: 13px Arial, sans-serif;
+  margin: 15px 0;
+  background: #e9dece;
+}
+.content h2 { font-weight: normal; }
+.message { font-size: 17px; line-height: 1.7; }
+@media (max-width: 420px) {
+  .grid { gap: 8px; }
+  .day { font-size: 24px; }
+}
+</style>
 </head>
 <body>
+
+<header>
+  <div class="eyebrow">Desembre 2026</div>
   <h1>24 petits records ❤️</h1>
-  <p>Un desembre per recordar-nos.</p>
-  <p>El nostre calendari d'Advent</p>
+  <p class="subtitle">Un desembre per recordar-nos.<br>
+  Cada dia, un trosset de nosaltres.</p>
+</header>
+
+<main class="grid" id="calendar"></main>
+
+<footer>Fet amb molt d'amor, per a tu ❤️</footer>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="content">
+    <button class="close" onclick="closeModal()" aria-label="Tancar">×</button>
+    <div class="eyebrow" style="color:#9b7950">El nostre record</div>
+    <h2 id="dayTitle"></h2>
+    <div class="photo">Aquí hi anirà la vostra fotografia</div>
+    <p class="message" id="dayMessage"></p>
+  </div>
+</div>
+
+<script>
+const memories = [
+"Qui m'havia de dir que aquell dia, entre arbres i bona companyia, començaria una història que avui em fa tan feliç.",
+"Hi ha moments que no necessiten gaire més per convertir-se en inoblidables. Aquell n'és un.",
+"M'agrada veure com algú que arriba de nou acaba sentint-se part de casa. I tu ho vas fer molt fàcil.",
+"Em va fer especial il·lusió compartir amb tu un dia tan teu, envoltat de les persones que formen part de la meva vida. M'encanta que a poc a poc també vagis formant part d'aquest petit món meu.",
+"Una de les meves debilitats: tu.",
+"Entre llibres, roses i petites tradicions, aquell dia també vam començar a crear les nostres.",
+"Tens aquesta manera de ser que fa que, fins i tot sense fer res especial, em vingui de gust mirar-te una estona més.",
+"M'agrada descobrir llocs nous amb tu, però reconec que una de les meves vistes preferides continues sent tu.",
+"Si hagués de guardar un trosset de nosaltres per sempre, probablement seria aquest.",
+"Hi ha petites coses que acaben sent grans records. I compartir qualsevol moment amb tu és una de les meves preferides.",
+"No sé si era el sol, el mar o la companyia, però aquell dia tenia tots els ingredients per ser perfecte.",
+"M'agrada aquesta versió de mi que surt quan estic amb tu. I m'agrada molt això que estem construint.",
+"Hi ha llocs que impressionen per la seva història, però jo em quedo amb la sort d'haver-los descobert al teu costat.",
+"Hi ha cançons que, des que et conec, ja no puc escoltar de la mateixa manera. Ara també tenen una mica de tu.",
+"Perquè una de les coses que més m'agraden de nosaltres és que podem passar de moments increïbles a fer el pallasso en qüestió de segons.",
+"Veure com estimeu i us cuideu em fa entendre una mica més la persona que ets. I m'encanta aquesta part de tu.",
+"Que bé quan trobes algú amb qui compartir aventures, dies sense pressa i ganes de repetir-ho tot.",
+"No necessitem fer res extraordinari. De vegades, simplement estar junts ja és el meu pla preferit.",
+"Hi ha amors que ja venien de sèrie, i m'encanta haver trobat un llocet en aquest petit univers vostre.",
+"Hi ha experiències que es gaudeixen diferent quan les comparteixes amb algú especial. Aquesta sempre tindrà un lloc entre els meus records preferits.",
+"Podria omplir aquest calendari de fotografies teves i encara em quedarien ganes de fer-ne més.",
+"M'agrada la idea de portar amb nosaltres alguna cosa que ens recordi que, en algun moment, vam coincidir i vam decidir compartir camí.",
+"M'encanta descobrir qui eres abans que ens coneguéssim. I pensar que aquella passió que t'acompanya des de petit és una de les coses que et fan tan tu.",
+"Que no ens faltin mai les ganes de continuar tenint cites, arreglar-nos per veure'ns i seguir enamorant-nos també de les petites coses."
+];
+
+const today = new Date();
+const year = 2026;
+const month = 11; // Desembre (0 = gener)
+const currentDay =
+  today.getFullYear() < year || (today.getFullYear() === year && today.getMonth() < month)
+    ? 0
+    : today.getFullYear() > year || (today.getFullYear() === year && today.getMonth() > month)
+      ? 24
+      : Math.min(today.getDate(), 24);
+
+const calendar = document.getElementById("calendar");
+
+memories.forEach((message, index) => {
+  const number = index + 1;
+  const button = document.createElement("button");
+  button.className = "day" + (number <= currentDay ? " unlocked" : "");
+  button.disabled = number > currentDay;
+  button.innerHTML = number + (number <= currentDay
+    ? '<small>OBERT</small>'
+    : '<small>TANCAT</small>');
+  button.setAttribute("aria-label", "Dia " + number);
+
+  if (number <= currentDay) {
+    button.addEventListener("click", () => openMemory(number, message));
+  }
+  calendar.appendChild(button);
+});
+
+function openMemory(number, message) {
+  document.getElementById("dayTitle").textContent = "Dia " + number;
+  document.getElementById("dayMessage").textContent = message;
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+function closeOutside(event) {
+  if (event.target.id === "modal") closeModal();
+}
+</script>
 </body>
 </html>
